@@ -59,3 +59,17 @@
 
 ※※ `[CT]` はOptionalとしたほうがいいか？<br>
 ※※ `SqlAndParamters` を引数にすると単一カラムの制限ができない
+
+# WhereBuilder Interface
+Whereクラス/インターフェイスでは実現できない複雑な条件を生成する場合に使用する。
+Whereクラス/インターフェイスとは異なり自動インデックス最適化は行われない。
+メソッドはメソッドチェーンに対応している。
+
+| return type | method name | parameters | description |
+|:--|:--|:--|:--|
+|`(this)`|`and`|`-`| 前後の条件をANDで結合 |
+|`(this)`|`or`|`-`| 前後の条件をORで結合 |
+|`(this)`|`bracket`|`Consumer<WhereBuilder>`| カッコ |
+
+※※ `and` `or` `bracket` を使用しなければ `Where` として扱うようにできないか<br>
+※※ `and` `or` とそれ以外で返却する値を変え `AND AND` のようなパースを防ぐことはできないか<br>
