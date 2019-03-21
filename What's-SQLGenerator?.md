@@ -1,6 +1,6 @@
 # SQLGenerator
 
-## 目的
+## Purpose
 使用者は、定義時以外一切の文字列を使用することなく、オブジェクトとメソッドの組み合わせだけで、SQL文字列とパラメータ配列(=JDBCの引数)を得ることができる。<br>
 Spring Frameworkのコンポーネントとして実装する。<br>
 <br>
@@ -8,7 +8,7 @@ Spring Frameworkのコンポーネントとして実装する。<br>
 
 ## 設計
 
-### SqlAndParameters
+### SqlAndParametersクラス/インターフェイス
 
 SQL文字列とパラメータ配列を保持するクラス/インターフェイス。
 
@@ -16,6 +16,17 @@ SQL文字列とパラメータ配列を保持するクラス/インターフェ�
 |:--|:--|:--|
 |`String`|`getSql`|-|
 |`Object[]`|`getParameters`|-|
+
+### ToSqlAndParametersインターフェイス
+
+`SqlAndParameters` クラス/インターフェイスに変換するインターフェイス。
+
+| return type | method name | parameters |
+|:--|:--|:--|
+|`SqlAndParameters`|`toSqlAndParameters`|-|
+
+### SingleColumnSqlAndParametersクラス/インターフェイス
+※どうやって単一カラムを保証するか
 
 ### Whereクラス/インターフェイス
 メソッドごとにシンプルな条件を生成しそれをANDで結合する。<br>
@@ -25,6 +36,8 @@ SQL文字列とパラメータ配列を保持するクラス/インターフェ�
 | return type | method name | parameters | parsed |
 |:--|:--|:--|:--|
 |`(this)`|`set[CNPa]`|`[CT]`| `[CNPr] = ?` |
+|`(this)`|`set[CNPa]`|`SqlAndParameters`| `[CNPr] = ([SQL])` |
+|`(this)`|`set[CNPa]`|`ToSqlAndParameters`| `[CNPr] = ([SQL])` |
 |`(this)`|`set[CNPa]NotEquals`|`[CT]`| `[CNPr] != ?` |
 |`(this)`|`set[CNPa]GreaterThan`|`[CT]`| `[CNPr] > ?` |
 |`(this)`|`set[CNPa]Gt`|`[CT]`| `[CNPr] > ?` |
@@ -40,7 +53,9 @@ SQL文字列とパラメータ配列を保持するクラス/インターフェ�
 |`(this)`|`set[CNPa]In`|`Collection<[CT]>`| `[CNPr] IN (?, ?, ...)` |
 |`(this)`|`set[CNPa]In`|`SqlAndParameters`| `[CNPr] IN ([SQL])` |
 |`(this)`|`set[CNPaS]NotEquals`|`Collection<[CT]>`| `[CNPr] NOT IN (?, ?, ...)` |
+|`(this)`|`set[CNPaS]NotEquals`|`SqlAndParameters`| `[CNPr] NOT IN ([SQL])` |
 |`(this)`|`set[CNPa]NotIn`|`Collection<[CT]>`| `[CNPr] NOT IN (?, ?, ...)` |
+|`(this)`|`set[CNPa]NotIn`|`SqlAndParameters`| `[CNPr] NOT IN ([SQL])` |
 |`(this)`|`set[CNPa]Like`|`String`| `[CNPr] LIKE ?` |
 |`(this)`|`set[CNPa]NotLike`|`String`| `[CNPr] NOT LIKE ?` |
 
@@ -50,7 +65,8 @@ SQL文字列とパラメータ配列を保持するクラス/インターフェ�
 ※ `[CT]` Column Type<br>
 ※ `[CNPr]` Primitive Column Name<br>
 
-※※ `[CT]` はOptionalとしたほうがいいか？
+※※ `[CT]` はOptionalとしたほうがいいか？<br>
+※※ `SqlAndParamters` を引数にすると単一カラムの制限ができない
 
 ### WhereBuilderクラス/インターフェイス
 Whereクラス/インターフェイスでは実現できない複雑な条件を生成する場合に使用する。
