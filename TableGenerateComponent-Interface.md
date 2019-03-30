@@ -8,6 +8,7 @@ Tableインターフェイスのインスタンスを生成し返却するコン
 
 # BasicTableGenerateComponent Class
 TableGenerateComponentインターフェイスを実装する基本クラス。<br>
+Tableインターフェイスと実装クラスのマップをキャッシュとして保持する。<br>
 継承可能なように定義されている。
 
 | return type | method name | parameters | description |
