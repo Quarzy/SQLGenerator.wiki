@@ -4,7 +4,7 @@ ToSqlAndParametersインターフェイスを継承する。
 
 | return type | method name | parameters |
 |:--|:--|:--|
-|`(this)`|`columns`||
+|`(this)`|`columns`|`Consumer<Columns>`|
 |`(this)`|`where`|`Consumer<Where>`|
 |`(this)`|`orderBy`|`Consumer<OrderBy>`|
 |`(this)`|`limit`|`int`|
