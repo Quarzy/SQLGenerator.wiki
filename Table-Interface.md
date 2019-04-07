@@ -6,6 +6,9 @@ ToSqlAndParametersインターフェイスを継承する。
 |:--|:--|:--|
 |`(this)`|`columns`|`Consumer<Columns>`|
 |`(this)`|`where`|`Consumer<Where>`|
+|`(this)`|`groupBy`|`Consumer<SimpleColumns>`|
 |`(this)`|`orderBy`|`Consumer<OrderBy>`|
 |`(this)`|`limit`|`int`|
 |`SqlAndParameters`|`toSqlAndParameters`|`-`|
+
+※ HAVINGをどうやって実装するか
