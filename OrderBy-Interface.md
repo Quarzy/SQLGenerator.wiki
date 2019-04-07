@@ -1,4 +1,4 @@
-# Named Order Interface
+# Named OrderBy Interface
 メソッドの呼び出し順でORDER BY句を生成するためのインターフェイス。
 
 | return type | method name | parameters |
@@ -7,7 +7,7 @@
 
 ※ `[CNC]` Camel Case Column Name
 
-# Numbered Order Interface
+# Numbered OrderBy Interface
 ORDER BY句の生成順を数値で指定するためのインターフェイス。
 
 | return type | method name | parameters |
@@ -18,5 +18,5 @@ ORDER BY句の生成順を数値で指定するためのインターフェイス
 
 ※ `[CNPa]` Pascal Case Column Name<br>
 
-# Order Interface
+# OrderBy Interface
 `Named Order Interface` と `Numbered Order Interface` を継承したインターフェイス。
