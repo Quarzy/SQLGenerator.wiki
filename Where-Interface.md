@@ -3,59 +3,12 @@
 また自動的にインデックスに最適化する。<br>
 メソッドはメソッドチェーンに対応している。
 
-| return type | method name | parameters | parsed |
+| return type | method name | parameters |
 |:--|:--|:--|:--|
-|`(this)`|`set[CNPa]`|`[CT]`| `[CNPr] = ?` |
-|`(this)`|`set[CNPa]`|`SqlAndParameters`| `[CNPr] = ([SQL])` |
-|`(this)`|`set[CNPa]`|`ToSqlAndParameters`| `[CNPr] = ([SQL])` |
-|`(this)`|`set[CNPa]NotEquals`|`[CT]`| `[CNPr] != ?` |
-|`(this)`|`set[CNPa]NotEquals`|`SqlAndParameters`| `[CNPr] != ([SQL])` |
-|`(this)`|`set[CNPa]NotEquals`|`ToSqlAndParameters`| `[CNPr] != ([SQL])` |
-|`(this)`|`set[CNPa]GreaterThan`|`[CT]`| `[CNPr] > ?` |
-|`(this)`|`set[CNPa]GreaterThan`|`SqlAndParameters`| `[CNPr] > ([SQL])` |
-|`(this)`|`set[CNPa]GreaterThan`|`ToSqlAndParameters`| `[CNPr] > ([SQL])` |
-|`(this)`|`set[CNPa]Gt`|`[CT]`| `[CNPr] > ?` |
-|`(this)`|`set[CNPa]Gt`|`SqlAndParameters`| `[CNPr] > ([SQL])` |
-|`(this)`|`set[CNPa]Gt`|`ToSqlAndParameters`| `[CNPr] > ([SQL])` |
-|`(this)`|`set[CNPa]GreaterThanOrEquals`|`[CT]`| `[CNPr] >= ?` |
-|`(this)`|`set[CNPa]GreaterThanOrEquals`|`SqlAndParameters`| `[CNPr] >= ([SQL])` |
-|`(this)`|`set[CNPa]GreaterThanOrEquals`|`ToSqlAndParameters`| `[CNPr] >= ([SQL])` |
-|`(this)`|`set[CNPa]Ge`|`[CT]`| `[CNPr] >= ?` |
-|`(this)`|`set[CNPa]Ge`|`SqlAndParameters`| `[CNPr] >= ([SQL])` |
-|`(this)`|`set[CNPa]Ge`|`ToSqlAndParameters`| `[CNPr] >= ([SQL])` |
-|`(this)`|`set[CNPa]LessThan`|`[CT]`| `[CNPr] < ?` |
-|`(this)`|`set[CNPa]LessThan`|`SqlAndParameters`| `[CNPr] < ([SQL])` |
-|`(this)`|`set[CNPa]LessThan`|`ToSqlAndParameters`| `[CNPr] < ([SQL])` |
-|`(this)`|`set[CNPa]Lt`|`[CT]`| `[CNPr] < ?` |
-|`(this)`|`set[CNPa]Lt`|`SqlAndParameters`| `[CNPr] < ([SQL])` |
-|`(this)`|`set[CNPa]Lt`|`ToSqlAndParameters`| `[CNPr] < ([SQL])` |
-|`(this)`|`set[CNPa]LessThanOrEquals`|`[CT]`| `[CNPr] <= ?` |
-|`(this)`|`set[CNPa]LessThanOrEquals`|`SqlAndParameters`| `[CNPr] <= ([SQL])` |
-|`(this)`|`set[CNPa]LessThanOrEquals`|`ToSqlAndParameters`| `[CNPr] <= ([SQL])` |
-|`(this)`|`set[CNPa]Le`|`[CT]`| `[CNPr] <= ?` |
-|`(this)`|`set[CNPa]Le`|`SqlAndParameters`| `[CNPr] <= ([SQL])` |
-|`(this)`|`set[CNPa]Le`|`ToSqlAndParameters`| `[CNPr] <= ([SQL])` |
-|`(this)`|`set[CNPa]IsNull`|`Boolean`| `[CNPr] IS NULL` or `[CNPr] IS NOT NULL` |
-|`(this)`|`set[CNPaS]`|`Collection<[CT]>`| `[CNPr] IN (?, ?, ...)` |
-|`(this)`|`set[CNPaS]`|`SqlAndParameters`| `[CNPr] IN ([SQL])` |
-|`(this)`|`set[CNPaS]`|`ToSqlAndParameters`| `[CNPr] IN ([SQL])` |
-|`(this)`|`set[CNPa]In`|`Collection<[CT]>`| `[CNPr] IN (?, ?, ...)` |
-|`(this)`|`set[CNPa]In`|`SqlAndParameters`| `[CNPr] IN ([SQL])` |
-|`(this)`|`set[CNPa]In`|`ToSqlAndParameters`| `[CNPr] IN ([SQL])` |
-|`(this)`|`set[CNPaS]NotEquals`|`Collection<[CT]>`| `[CNPr] NOT IN (?, ?, ...)` |
-|`(this)`|`set[CNPaS]NotEquals`|`SqlAndParameters`| `[CNPr] NOT IN ([SQL])` |
-|`(this)`|`set[CNPaS]NotEquals`|`ToSqlAndParameters`| `[CNPr] NOT IN ([SQL])` |
-|`(this)`|`set[CNPa]NotIn`|`Collection<[CT]>`| `[CNPr] NOT IN (?, ?, ...)` |
-|`(this)`|`set[CNPa]NotIn`|`SqlAndParameters`| `[CNPr] NOT IN ([SQL])` |
-|`(this)`|`set[CNPa]NotIn`|`ToSqlAndParameters`| `[CNPr] NOT IN ([SQL])` |
-|`(this)`|`set[CNPa]Like`|`String`| `[CNPr] LIKE ?` |
-|`(this)`|`set[CNPa]NotLike`|`String`| `[CNPr] NOT LIKE ?` |
+|`(this)`|`[CNC]`|`Consumer<WhereColumn<[CT]>`|
 
-
-※ `[CNPa]` Column Name Pascal Case<br>
-※ `[CNPaS]` Plural Column Name Pascal Case<br>
+※ `[CNC]` Column Name Camel Case<br>
 ※ `[CT]` Column Type<br>
-※ `[CNPr]` Primitive Column Name<br>
 
 ※※ `[CT]` はOptionalとしたほうがいいか？<br>
 ※※ `SqlAndParamters` を引数にすると単一カラムの制限ができない
@@ -73,3 +26,52 @@ Whereクラス/インターフェイスとは異なり自動インデックス�
 
 ※※ `and` `or` `bracket` を使用しなければ `Where` として扱うようにできないか<br>
 ※※ `and` `or` とそれ以外で返却する値を変え `AND AND` のようなパースを防ぐことはできないか<br>
+
+# WhereColumn Interface
+`Where` `WhereBuilder` インターフェイスの各カラム。
+
+| return type | method name | parameters | parsed |
+|:--|:--|:--|:--|
+|`(this)`|`setEquals`|`[CT]`| `[CNPr] = ?` |
+|`(this)`|`setEquals`|`SqlAndParameters`| `[CNPr] = ([SQL])` |
+|`(this)`|`setEquals`|`ToSqlAndParameters`| `[CNPr] = ([SQL])` |
+|`(this)`|`setNotEquals`|`[CT]`| `[CNPr] != ?` |
+|`(this)`|`setNotEquals`|`SqlAndParameters`| `[CNPr] != ([SQL])` |
+|`(this)`|`setNotEquals`|`ToSqlAndParameters`| `[CNPr] != ([SQL])` |
+|`(this)`|`setGreaterThan`|`[CT]`| `[CNPr] > ?` |
+|`(this)`|`setGreaterThan`|`SqlAndParameters`| `[CNPr] > ([SQL])` |
+|`(this)`|`setGreaterThan`|`ToSqlAndParameters`| `[CNPr] > ([SQL])` |
+|`(this)`|`setGt`|`[CT]`| `[CNPr] > ?` |
+|`(this)`|`setGt`|`SqlAndParameters`| `[CNPr] > ([SQL])` |
+|`(this)`|`setGt`|`ToSqlAndParameters`| `[CNPr] > ([SQL])` |
+|`(this)`|`setGreaterThanOrEquals`|`[CT]`| `[CNPr] >= ?` |
+|`(this)`|`setGreaterThanOrEquals`|`SqlAndParameters`| `[CNPr] >= ([SQL])` |
+|`(this)`|`setGreaterThanOrEquals`|`ToSqlAndParameters`| `[CNPr] >= ([SQL])` |
+|`(this)`|`setGe`|`[CT]`| `[CNPr] >= ?` |
+|`(this)`|`setGe`|`SqlAndParameters`| `[CNPr] >= ([SQL])` |
+|`(this)`|`setGe`|`ToSqlAndParameters`| `[CNPr] >= ([SQL])` |
+|`(this)`|`setLessThan`|`[CT]`| `[CNPr] < ?` |
+|`(this)`|`setLessThan`|`SqlAndParameters`| `[CNPr] < ([SQL])` |
+|`(this)`|`setLessThan`|`ToSqlAndParameters`| `[CNPr] < ([SQL])` |
+|`(this)`|`setLt`|`[CT]`| `[CNPr] < ?` |
+|`(this)`|`setLt`|`SqlAndParameters`| `[CNPr] < ([SQL])` |
+|`(this)`|`setLt`|`ToSqlAndParameters`| `[CNPr] < ([SQL])` |
+|`(this)`|`setLessThanOrEquals`|`[CT]`| `[CNPr] <= ?` |
+|`(this)`|`setLessThanOrEquals`|`SqlAndParameters`| `[CNPr] <= ([SQL])` |
+|`(this)`|`setLessThanOrEquals`|`ToSqlAndParameters`| `[CNPr] <= ([SQL])` |
+|`(this)`|`setLe`|`[CT]`| `[CNPr] <= ?` |
+|`(this)`|`setLe`|`SqlAndParameters`| `[CNPr] <= ([SQL])` |
+|`(this)`|`setLe`|`ToSqlAndParameters`| `[CNPr] <= ([SQL])` |
+|`(this)`|`setIsNull`|`Boolean`| `[CNPr] IS NULL` or `[CNPr] IS NOT NULL` |
+|`(this)`|`setIn`|`Collection<[CT]>`| `[CNPr] IN (?, ?, ...)` |
+|`(this)`|`setIn`|`SqlAndParameters`| `[CNPr] IN ([SQL])` |
+|`(this)`|`setIn`|`ToSqlAndParameters`| `[CNPr] IN ([SQL])` |
+|`(this)`|`setNotIn`|`Collection<[CT]>`| `[CNPr] NOT IN (?, ?, ...)` |
+|`(this)`|`setNotIn`|`SqlAndParameters`| `[CNPr] NOT IN ([SQL])` |
+|`(this)`|`setNotIn`|`ToSqlAndParameters`| `[CNPr] NOT IN ([SQL])` |
+|`(this)`|`setLike`|`String`| `[CNPr] LIKE ?` |
+|`(this)`|`setNotLike`|`String`| `[CNPr] NOT LIKE ?` |
+
+※ `[CNC]` Column Name Camel Case<br>
+※ `[CT]` Column Type<br>
+※ `[CNPr]` Primitive Column Name<br>
