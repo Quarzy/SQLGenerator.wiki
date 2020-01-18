@@ -6,3 +6,5 @@
 Spring Frameworkのコンポーネントとして実装する。<br>
 <br>
 まずはMySQL特化として実装を進める。
+
+## [SqlAndParameters](/Quarzy/SQLGenerator/wiki/SqlAndParameters-Interface)
