@@ -6,5 +6,8 @@
 Spring Frameworkのコンポーネントとして実装する。<br>
 <br>
 まずはMySQL特化として実装を進める。
+JPA Query対応とするか。
 
 ## [SqlAndParameters](/Quarzy/SQLGenerator/wiki/SqlAndParameters-Interface)
+SQLGeneratorの処理結果。
+JDBCやJPAに流し込めるSQL文字列とパラメータ配列を返却する。
