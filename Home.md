@@ -9,5 +9,8 @@ Spring Frameworkのコンポーネントとして実装する。<br>
 JPA Query対応とするか。
 
 ## [SqlAndParameters](/Quarzy/SQLGenerator/wiki/SqlAndParameters-Interface)
-SQLGeneratorの処理結果。
+各種SQLGeneratorの処理結果。<br>
 JDBCやJPAに流し込めるSQL文字列とパラメータ配列を返却する。
+
+## [Table](/Quarzy/SQLGenerator/wiki/Table-Interface)
+1テーブルに対するSQL生成インターフェイス。
