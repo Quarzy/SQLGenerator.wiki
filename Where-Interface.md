@@ -4,7 +4,7 @@
 メソッドはメソッドチェーンに対応している。
 
 | return type | method name | parameters |
-|:--|:--|:--|:--|
+|:--|:--|:--|
 |`(this)`|`[CNC]`|`Consumer<WhereColumn<[CT]>`|
 
 ※ `[CNC]` Column Name Camel Case<br>
@@ -71,7 +71,12 @@ Whereクラス/インターフェイスとは異なり自動インデックス�
 |`(this)`|`setNotIn`|`ToSqlAndParameters`| `[CNPr] NOT IN ([SQL])` |
 |`(this)`|`setLike`|`String`| `[CNPr] LIKE ?` |
 |`(this)`|`setNotLike`|`String`| `[CNPr] NOT LIKE ?` |
+|`(this)`|`and`|| `AND` |
+|`(this)`|`or`|| `OR` |
+
 
 ※ `[CNC]` Column Name Camel Case<br>
 ※ `[CT]` Column Type<br>
 ※ `[CNPr]` Primitive Column Name<br>
+
+※ `set` は要らないか？
